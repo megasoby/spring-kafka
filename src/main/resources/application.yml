@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: spring-kafka-platform
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    
+    # Producer Configuration
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        linger.ms: 1
+        batch.size: 16384
+    
+    # Consumer Configuration
+    consumer:
+      group-id: spring-kafka-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.type.mapping: message:com.songrant.kafka.model.Message
+    
+    # Listener Configuration
+    listener:
+      ack-mode: manual
+
+server:
+  port: 8082
+
+# Kafka Topics
+kafka:
+  topics:
+    message-topic: message-topic
+    notification-topic: notification-topic
+
+logging:
+  level:
+    com.songrant.kafka: DEBUG
+    org.apache.kafka: INFO
+
